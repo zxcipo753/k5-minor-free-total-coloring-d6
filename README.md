@@ -8,6 +8,8 @@ The proof extends the authors' planar argument via two explicit minor models. Th
 
 ## Proof and verification
 
+The standalone Lean kernel replay has now passed for all 145 project and Wagner modules at the v1.0.0 source commit. [Complete replay transcript](verification/kernel-replay-complete.txt).
+
 - [Numerical theorem](lean/K5Total.lean) · [Total graph definition](lean/TotalGraph.lean) · [Odd-cycle square](lean/OddRimGap.lean) · [Five-spoke models](lean/FiveSpokeModel.lean) · [Layout certificates](lean/Closure/FiveLinks.lean).
 - [Scope and independent checks](verification/review.md) · [Lean declarations and kernel replay](verification/lean.txt) · [Geometry checks](verification/geometry.txt) · [Marking checks](verification/marking.txt) · [Four-color dependency check](verification/fourcolor.txt).
 - The kernel-checked numerical statement has precisely the degree bound and ordinary minor exclusion as graph hypotheses. The four-color theorem and Wagner's equivalence are included in its derivation. The all-degree corollary also uses the published results cited in the paper.
