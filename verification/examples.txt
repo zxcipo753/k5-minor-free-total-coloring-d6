@@ -1,0 +1,5 @@
+Wagner graph: |V|=8, max degree=3, long odd rims=16, five-spoke layouts=0, explicit total colouring uses 5 colours.
+two Wagner graphs sharing one vertex: |V|=15, max degree=6, long odd rims=32, five-spoke layouts=0, explicit total colouring uses 7 colours.
+Wagner graph and tetrahedron sharing an edge: |V|=10, max degree=5, long odd rims=46, five-spoke layouts=0, explicit total colouring uses 6 colours.
+three tetrahedra sharing a triangle with its edges deleted: |V|=6, max degree=3, long odd rims=0, five-spoke layouts=0, explicit total colouring uses 6 colours.
+pentagonal prism: |V|=10, max degree=3, long odd rims=32, five-spoke layouts=2, explicit total colouring uses 6 colours.

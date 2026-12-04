@@ -1,0 +1,7 @@
+All 120 labelled orders give 12 undirected cyclic orders in orbits of sizes 1, 5, 5, 1.
+All three incompatible representatives have five connected, pairwise adjacent disjoint branch sets.
+Target length 5: 24 injective rooted layouts, 2 without a common gap; all certificates verified.
+Target length 7: 360 injective rooted layouts, 40 without a common gap; all certificates verified.
+Target length 9: 1680 injective rooted layouts, 340 without a common gap; all certificates verified.
+Odd-cycle square formula cross-checked for all 49 odd lengths from 5 through 101.
+The unbounded length statement is proved symbolically in OddRimGap.lean.

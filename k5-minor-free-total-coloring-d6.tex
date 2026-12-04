@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=.92in,right=.92in,top=.85in,bottom=.85in]{geometry}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Total eight-coloring of K5-minor-free graphs of maximum degree at most six},
+pdfauthor={Peiwei Wu and Qian Peng},pdfkeywords={total coloring conjecture, graph minors, maximum degree six, cycle square, cyclic order}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tot}{\chi^{\prime\prime}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1em}
+\title{\bfseries Total eight-coloring of $K_5$-minor-free graphs\\of maximum degree at most six}
+\author{Peiwei Wu\thanks{\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}.}
+\qquad Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\nolinkurl{qianpeng@student.unimelb.edu.au}}.
+\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}.}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite simple $K_5$-minor-free graph of maximum degree at most six admits a proper total coloring with eight colors. Together with the known bounds for maximum degree at most five and at least seven, this establishes the Total Coloring Conjecture for $K_5$-minor-free graphs. We extend the partial edge-coloring proof for planar graphs by giving explicit $K_5$-minor models for two obstructions. One is the square of an odd cycle. The other consists of two disjoint cycles joined by five independent edges whose endpoints occur in different cyclic orders. The latter obstruction reduces to three pairs of pentagons. The degree-six theorem, including the four-colorability input, is formalized in Lean~4.
+\end{abstract}
+\noindent\textbf{Keywords.} Total coloring conjecture, graph minors, maximum degree six, cycle squares, cyclic orders.\\
+\textbf{2020 Mathematics Subject Classification.} Primary 05C15. Secondary 05C83.
+
+\section{Introduction}
+A total coloring of a graph $G$ colors its vertices and edges from a common palette. Adjacent vertices have different colors, edges sharing an endpoint have different colors, and each edge differs in color from both its endpoints. Write $\tot(G)$ for the minimum palette size. The Total Coloring Conjecture of Behzad and Vizing asserts that $\tot(G)\leq\Delta(G)+2$ for every finite simple graph.
+
+Yang and Wu proved the conjecture for $K_5$-minor-free graphs of maximum degree at least seven~\cite{YW}. The bounds through degree five hold for general graphs~\cite{Rosenfeld,Kostochka}. Degree six therefore calls for an eight-coloring. The planar result of Wu and Peng~\cite{WP} gives such a coloring for four-colorable graphs containing no subdivision of $K_{3,3}$. The nonplanar members of the minor-closed class introduce a specific difficulty. For example, $K_{3,3}$ itself has no $K_5$ minor. A singleton branch set in a model of $K_5$ would need a vertex of degree at least four, whereas five larger branch sets would require at least ten vertices.
+
+\begin{theorem}\label{thm:main}
+Every finite simple $K_5$-minor-free graph $G$ with $\Delta(G)\leq 6$ satisfies $\tot(G)\leq 8$.
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+Every finite simple $K_5$-minor-free graph $G$ satisfies $\tot(G)\leq\Delta(G)+2$.
+\end{corollary}
+
+Wagner's theorem and the Four Color Theorem already supply a proper vertex four-coloring of each graph in Theorem~\ref{thm:main}. It remains to understand where the proof in~\cite{WP} uses the excluded subdivision. It uses a missing chord on an odd cycle to prepare a Kempe exchange, and a lower bound on two cycle lengths to control a transversal of possible positions for uncolored edges. We show that both facts follow from exclusion of a $K_5$ minor. The clique-sum decomposition supplies the vertex coloring.
+
+\section{Two local obstructions}
+A model of a $K_5$ minor is a family of five disjoint nonempty connected vertex sets, with an edge between every two sets. Throughout the proof extra edges of the host graph may be deleted. The square $D^2$ of a cycle $D$ joins vertices at cyclic distance one or two.
+
+\begin{lemma}\label{lem:square}
+If $D$ is an odd cycle of length at least five, then $D^2$ has a $K_5$ minor.
+\end{lemma}
+\begin{proof}
+Number the vertices $0,1,\ldots,2k$ in cyclic order, where $k\geq2$. Keep $\{0\},\{1\},\{2\}$ as three branch sets. The remaining vertices split into the two paths
+\[
+ A=(3,5,\ldots,2k-1),\qquad B=(4,6,\ldots,2k).
+\]
+The three singletons form a triangle, and $3$ is adjacent to $4$. Vertex $0$ sees the last vertex of each path. Vertex $1$ sees $3$ and $2k$, and vertex $2$ sees $3$ and $4$. These are the ten required adjacencies, including when each path consists of a single vertex.
+\end{proof}
+
+Call five independent edges between two vertex-disjoint cycles \emph{spokes}. Label them in cyclic order on the first cycle. The second cycle induces a cyclic order on the same labels. We regard a cyclic order and its reversal as equivalent. Four spokes can already witness a difference of cyclic order inside the Wagner graph. Indeed, label its vertices $0,\ldots,7$ around the rim, with chords $i(i+4)$ modulo eight. The disjoint cycles $(0,1,5,4)$ and $(7,6,2,3)$ are joined by the edges $07,12,56,43$. The resulting orders differ. A fifth spoke changes what one can contract.
+
+\begin{lemma}\label{lem:order}
+If five spokes induce inequivalent cyclic orders on two disjoint cycles, their union with the cycles contains a $K_5$ minor.
+\end{lemma}
+\begin{proof}
+On each cycle, shorten every arc between successive attachment vertices to an edge by contracting its internal vertices toward its first endpoint. The ten attachment vertices remain distinct. Write $a_0,\ldots,a_4$ for the first pentagon in order and $b_i$ for the second endpoint of the spoke at $a_i$. Number the second pentagon by its cyclic order $Q$ on the subscripts.
+
+There are $(5-1)!/2=12$ undirected cyclic orders on five labels. Starting with $01234$, delete two nonincident edges. Of the two ways to reconnect the resulting paths into a single pentagon, one restores the original cycle and the other gives a cycle sharing exactly three edges with it. The five choices of the deleted pair are equivalent under the symmetries of $01234$, and the five new cycles are distinct because their missing pairs differ. Their edge complements in $K_5$ give five cycles sharing exactly two edges with the original one. The original cycle and its complement account for the remaining two orders.
+
+Thus the three rows of Table~\ref{tab:models} exhaust the incompatible cases up to dihedral relabeling. Each entry is an edge of a rim or a spoke. Within each row the five entries partition the ten vertices. Contracting the entries leaves ten distinct unordered pairs joined by edges, as can be checked using the displayed cyclic order.
+\begin{table}[H]
+\centering
+\caption{Five two-vertex branch sets for each incompatible order. Juxtaposition denotes the edge to contract.}\label{tab:models}
+\smallskip
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$Q$ & $B_1$ & $B_2$ & $B_3$ & $B_4$ & $B_5$\\
+\midrule
+$01243$ & $a_0a_1$ & $a_2a_3$ & $b_1b_2$ & $b_0b_3$ & $a_4b_4$\\
+$01342$ & $a_0a_1$ & $a_2a_3$ & $b_0b_2$ & $b_1b_3$ & $a_4b_4$\\
+$02413$ & $a_0b_0$ & $a_1b_1$ & $a_2b_2$ & $a_3b_3$ & $a_4b_4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, in the first row the uncontracted edges of the two rims give $B_1B_2,B_2B_5,B_5B_1$ and $B_4B_3,B_3B_5,B_5B_4$. The four remaining spokes give $B_1B_4,B_1B_3,B_2B_3,B_2B_4$. In the last row the two pentagons are complementary and contraction of the spokes retains all their edges.
+\end{proof}
+
+\begin{corollary}\label{cor:gaps}
+Suppose two disjoint cycles of lengths $m,n$ in a $K_5$-minor-free graph are joined by five spokes. If no two spokes have endpoints consecutive on both cycles, then $m+n\geq15$. In particular, if $m=5$ and $n$ is odd, then $n\geq11$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:order} the spokes can be numbered in the same cyclic order on both cycles. For each successive pair, the corresponding arcs on the two cycles each have positive length, and at least one has length at least two. The five pairs of arcs partition the rim edges and contribute at least fifteen edges in total.
+\end{proof}
+
+\section{Transfer to total coloring}
+We record the exact form of the coloring argument used here. All cycles below are simple. The two geometric conditions concern subgraphs of the original graph, including when it has chords or additional edges between the cycles.
+
+\begin{lemma}[Geometric inputs to the partial edge-coloring argument]\label{lem:transfer}
+Let $G$ be a finite simple four-colorable graph of maximum degree at most six. Suppose
+\begin{enumerate}
+\item every odd cycle of length at least five has two vertices at cyclic distance two that are nonadjacent in $G$, and
+\item whenever a pentagon and a disjoint cycle of length $5$, $7$ or $9$ are joined by five spokes, some pair of spokes has endpoints consecutive on both cycles.
+\end{enumerate}
+Then $\tot(G)\leq8$.
+\end{lemma}
+
+\begin{proof}
+We extract the implication from the proof of~\cite[Theorem 1.1]{WP}. Choose a proper partial six-edge-coloring maximizing the number of colored edges and then the six color-class sizes in order. Injectively reserve missing colors for the uncolored edge ends at each vertex. Each uncolored edge completes an even alternating path in its two reserved colors to an odd cycle, called its rim. Reserve four of the six colors as protected. A rotation moves the uncolored edge around its rim. The required placement allows at most one protected mark at each vertex and makes the vertices marked with any one protected color independent.
+
+Among the maximizing arrangements, minimize the number of triangular rims. The preparation in~\cite[Lemma 3.3 and Theorem 3.5]{WP} chooses a site on every longer rim whose two rim neighbors have no edge between them. Hypothesis~(1) supplies precisely this site. The simultaneous rotations and the ensuing two-color component switch then exclude all protected triangular rims. Distinct rims sharing a color are vertex-disjoint by~\cite[Lemma 2.1]{WP}.
+
+Consider an inclusion-minimal family of rims with no admissible placement. The reductions in~\cite[Propositions 4.5 and 5.2, Theorem 5.3]{WP} reduce the two-mark rims to constraints on choices for the single-mark rims. The resulting conflict graph has one part for each single-mark rim and maximum degree three. To obtain the density estimate for unions of parts, one must control a pentagon all five of whose sites have a link of the same hue. The concentration lemma places the five links on a single equal-palette rim. They form a matching, and the recoloring in~\cite[Lemma 4.4(1)]{WP} forbids two links consecutive on both rims. Hypothesis~(2) therefore forces the target rim to have length at least eleven. This is the length estimate used in~\cite[Proposition 7.2]{WP}. The other pentagonal coincidence considered there would form a five-clique, which four-colorability excludes.
+
+With these inputs, the density estimate and the independent transversal theorem of~\cite[Section 7]{WP} apply. The transversal extends to simultaneous choices on the minimal family by~\cite[Theorem 6.3]{WP}, contradicting its selection. We obtain compatible rotations on the full family. Retaining the edges of the four protected colors leaves a subcubic graph. Proposition~2.2 of~\cite{WP} uses the given vertex four-coloring and list-colors its remaining edges to complete the total eight-coloring.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:all}]
+Wagner's structure theorem expresses a finite $K_5$-minor-free graph as a clique-sum of planar graphs and copies of the Wagner graph, along cliques of order at most three~\cite{Wagner}. Planar pieces have vertex four-colorings by the Four Color Theorem~\cite{RSST}. The cubic Wagner graph can be greedily four-colored. At each sum, permute the colors on one summand so the colors agree on the shared clique before any clique edges are deleted. The resulting coloring is proper on the sum. This proves four-colorability throughout the class.
+
+If the first condition of Lemma~\ref{lem:transfer} failed, the graph would contain the square of an odd cycle and hence a $K_5$ minor by Lemma~\ref{lem:square}. Corollary~\ref{cor:gaps} supplies the second condition. Lemma~\ref{lem:transfer} now proves Theorem~\ref{thm:main}. At degree six its bound is $\Delta+2$. The results for degrees at most five~\cite{Rosenfeld,Kostochka} and the theorem of Yang and Wu for degrees at least seven~\cite{YW} give Corollary~\ref{cor:all}.
+\end{proof}
+
+\paragraph{Formal verification.}
+In Lean the minor predicate uses disjoint, nonempty connected vertex sets, and the total graph has the original vertices and unordered edges as its vertices. The final theorem bounds the chromatic number of this total graph. The formal proof constructs the two parity paths of Lemma~\ref{lem:square} for arbitrary length. For the second condition of Lemma~\ref{lem:transfer} it numbers the five target sites starting from the endpoint of spoke zero. Of the $24+360+1680=2064$ injective layouts, $2+40+340=382$ lack a common consecutive pair. Lean checks a five-branch model in each. A separate Python program reads the certificates and checks connectivity, disjointness and all ten adjacencies. The formalization combines the Wagner equivalence of~\cite{Traverso} with the hypermap four-color theorem of~\cite{Emery} through the plane-map transfer of~\cite{WP}.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng developed the partial edge-coloring argument in~\cite{WP} that underlies this extension. The research brief for the present paper identified the two uses of a $K_{3,3}$ subdivision and asked whether excluding a $K_5$ minor suffices in each. OpenAI Codex carried out the literature search, constructed the branch sets, adapted the Lean proofs, wrote and ran the independent certificate checks, and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\bibitem{Emery} C.~Emery, \emph{The Four Colour Theorem in Lean~4}, source revision \texttt{3db71e0} (2026). \href{https://github.com/corun1024/4ct/tree/3db71e0a786a1f19be04c5266fe3d06fed216885}{Versioned source}.
+\bibitem{Kostochka} A.~V. Kostochka, The total chromatic number of any multigraph with maximum degree five is at most seven, \emph{Discrete Math.} \textbf{162} (1996), 199--214. \doi{10.1016/0012-365X(95)00286-6}.
+\bibitem{RSST} N.~Robertson, D.~Sanders, P.~Seymour and R.~Thomas, The four-colour theorem, \emph{J. Combin. Theory Ser.~B} \textbf{70} (1997), 2--44. \doi{10.1006/jctb.1997.1750}.
+\bibitem{Rosenfeld} M.~Rosenfeld, On the total coloring of certain graphs, \emph{Israel J. Math.} \textbf{9} (1971), 396--402.
+\bibitem{Traverso} J.~P. Traverso Gianini, \emph{Wagner's planarity criterion and list colouring of planar graphs in Lean~4}, source revision \texttt{5b26212} (2026). \href{https://github.com/jtraverso/planar-list-colouring/tree/5b262124ae6c99661cf1e75bd0351cc7faab80c5}{Versioned source}.
+\bibitem{Wagner} K.~Wagner, \"Uber eine Eigenschaft der ebenen Komplexe, \emph{Math. Ann.} \textbf{114} (1937), 570--590. \doi{10.1007/BF01594196}.
+\bibitem{WP} P.~Wu and Q.~Peng, \emph{Total eight-coloring of planar graphs of maximum degree at most six}, version 1.0.3 (2026). \doi{10.5281/zenodo.24836232}.
+\bibitem{YW} F.~Yang and J.~Wu, The total coloring of $K_5$-minor-free graphs, \emph{European J. Combin.} \textbf{102} (2022), 103510. \doi{10.1016/j.ejc.2022.103510}.
+\end{thebibliography}
+\end{document}

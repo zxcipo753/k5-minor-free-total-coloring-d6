@@ -1,0 +1,2 @@
+All 821 four-colour module sources match the pinned build inventory and have compiled objects.
+replaying FourColor.Complete

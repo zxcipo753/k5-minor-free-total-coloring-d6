@@ -1,0 +1,4 @@
+Tectonic 0.17.0 (cached bundle version 33).
+Command: tectonic --only-cached --keep-logs k5-minor-free-total-coloring-d6.tex
+Final TeX and driver logs: zero warnings, undefined references or citations, overfull boxes or underfull boxes.
+The four PDF pages were rendered with Poppler and inspected, including the branch-set table, theorem statements, author notes and references.

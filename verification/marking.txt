@@ -1,0 +1,4 @@
+Pentagon contact masks and minimum extra conflicts: {0: 892, 1: 130, 2: 1}
+Dense six-site words, by extra conflicts: {0: 1937, 1: 736, 2: 376}
+Runs of one to four consecutive unhandled windows: [56, 48, 18, 0]
+Saturated-channel automaton, reachable states: 300 closed failures: 0

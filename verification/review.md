@@ -1,0 +1,19 @@
+# Verification of the mathematical statement
+
+The numerical theorem in `lean/K5Total.lean` quantifies over every finite simple graph. Its structural premise excludes a minor of the complete graph on five vertices. Its degree premise uses Mathlib's maximum degree. Its conclusion bounds the chromatic number of the total graph by eight.
+
+| Item | Independent check |
+| --- | --- |
+| Five-clique minor | Traverso Gianini's `MinorModel` uses five nonempty disjoint branch sets inducing connected graphs, with an actual host edge for each of the ten pairs. Its equivalence to `CliqueMinorModel` is used at the numerical endpoint. Extra host edges are allowed. |
+| Odd square | The index sets are the three singletons 0, 1, 2, the odd indices from 3 onwards and the even indices from 4 onwards. Parity supplies disjointness and consecutive steps of two give connectivity. The cycle closes the two adjacencies at 0 and the last adjacency at 1. At length five the five sets are singletons. Lean checks the unbounded argument. |
+| Five independent spokes | Arc contraction preserves the five distinct attachments on either rim. The twelve undirected pentagon orders split into orbits of sizes 1, 5, 5 and 1. The independent checker tests the three explicit contraction rows in the paper and recovers the orbit counts directly from the 120 labelled orders. |
+| Length bound | Equal cyclic order and absence of simultaneous consecutive ends give combined length at least three in each of the five successive gaps. For a pentagon facing an odd rim this yields a target length of at least eleven. Independently, the Lean proof checks all injective layouts against real vertex indices at target lengths five, seven and nine. |
+| Finite certificates | A separate standard-library Python program reads the data from the Lean source, constructs the graph anew and explores each branch set for connectivity. For all 382 layouts without a common gap it finds ten inter-set edges. The 2,064 rooted injections exhaust the short-rim domain. |
+| Coloring reduction | The odd-rim gap enters the simultaneous Kempe preparation. The short-rim bound enters the full-direction estimate of the conflict graph. Four-colorability separately excludes a five-clique on pentagon contact sites. The compatible-mark conclusion is applied to the same graph and to actual, unordered edges. |
+| Vertex four-coloring | The finite plane-map transfer and the formal four-color theorem supply the plane-graph side of Wagner's equivalence. The combined endpoint has neither a supplied vertex coloring nor a decomposition as a premise. |
+| Total coloring | The four endpoint cases of adjacency in the total graph are adjacent vertices, vertex incident to edge, edge incident to vertex, and distinct edges sharing an endpoint. The equivalence in `TotalGraph.lean` checks both directions. |
+| Degree ranges | The new bound gives exactly the desired inequality at degree six. The lower-degree results and the Yang--Wu theorem for degree at least seven are cited results in the mathematical corollary. |
+
+The computational checks are independent of one another in two respects. The paper classifies pentagon orders before expanding any arcs. The formal proof instead works directly on every short target length. Its accompanying Python verifier reads the supplied certificates as graph data and uses graph traversal to confirm the branch sets. These checks and the kernel replay were run with OpenAI Codex. The record is a preprint.
+
+All 145 project and Wagner modules compiled from source. At the point of publication, 88 of them, including the file containing the numerical theorem, had additionally passed a standalone kernel replay. One later batch exited on a process kill. The compilation and completed replay records are in [the release transcript](lean.txt).

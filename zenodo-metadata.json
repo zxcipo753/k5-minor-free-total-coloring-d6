@@ -1,0 +1,101 @@
+{
+  "title": "Total eight-coloring of K5-minor-free graphs of maximum degree at most six",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "identifier": "0009-0008-3096-1669",
+            "scheme": "orcid"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "identifier": "0009-0009-2486-2485",
+            "scheme": "orcid"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "publication_date": "2026-12-05",
+  "version": "v1.0.0",
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    }
+  ],
+  "description": "<p>Every finite simple <i>K</i><sub>5</sub>-minor-free graph of maximum degree at most six admits a proper total coloring with eight colors. Together with the known bounds in the other degree ranges, this establishes the Total Coloring Conjecture for this minor-closed class. The proof gives five disjoint connected branch sets in the square of any odd cycle of length at least five, and in each incompatible cyclic order of five independent edges between disjoint cycles. These two lemmas allow the partial edge-coloring argument for planar graphs to apply throughout the class.</p><p>The PDF contains the paper. The ZIP includes its LaTeX source, the Lean 4 proof, finite certificate checkers, build instructions, verification logs and pinned dependency sources. The numerical theorem includes the derivation of vertex four-colorability from minor exclusion.</p><p><strong>Author contributions and use of AI.</strong> Peiwei Wu and Qian Peng developed the partial edge-coloring argument in their earlier planar paper that underlies this extension. The research brief for the present paper identified the two uses of a K3,3 subdivision and asked whether excluding a K5 minor suffices in each. OpenAI Codex carried out the literature search, constructed the branch sets, adapted the Lean proofs, wrote and ran the independent certificate checks, and drafted the manuscript.</p><p>Correspondence: qianpeng@student.unimelb.edu.au. The manuscript is licensed under CC BY 4.0. Project proof code and scripts are MIT-licensed. Third-party source files retain their original licenses.</p>",
+  "subjects": [
+    {
+      "subject": "total coloring conjecture"
+    },
+    {
+      "subject": "graph minors"
+    },
+    {
+      "subject": "maximum degree six"
+    },
+    {
+      "subject": "cycle squares"
+    },
+    {
+      "subject": "cyclic orders"
+    },
+    {
+      "subject": "Lean 4"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/k5-minor-free-total-coloring-d6/tree/v1.0.0",
+      "relation_type": {
+        "id": "issupplementedby"
+      },
+      "resource_type": {
+        "id": "software"
+      },
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24836232",
+      "relation_type": {
+        "id": "references"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      },
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.ejc.2022.103510",
+      "relation_type": {
+        "id": "references"
+      },
+      "resource_type": {
+        "id": "publication-article"
+      },
+      "scheme": "doi"
+    }
+  ]
+}
